@@ -77,14 +77,14 @@ public class AbsolutePositionWindow extends JFrame {
         // 2. Текстовые поля для ввода
         JTextField textFieldA = createHintTextField(400, 10, 500, 35, "  Поиск");
 
-        JButton Wallet = new JButton("Кошелек >");
-        Wallet.setBounds(400, 75, 170, 30);
-        Wallet.setFocusPainted(false);
-        Wallet.setFont(new Font("Arial", Font.BOLD, 25));
-        Wallet.setBackground(Color.WHITE);
-        Wallet.setBorderPainted(false);
-        Wallet.setHorizontalAlignment(SwingConstants.LEFT);
-        Wallet.setOpaque(false);
+        JButton button_wallet = new JButton("Кошелек >");
+        button_wallet.setBounds(400, 75, 170, 30);
+        button_wallet.setFocusPainted(false);
+        button_wallet.setFont(new Font("Arial", Font.BOLD, 25));
+        button_wallet.setBackground(Color.WHITE);
+        button_wallet.setBorderPainted(false);
+        button_wallet.setHorizontalAlignment(SwingConstants.LEFT);
+        button_wallet.setOpaque(false);
         
 
         // 3. Добавляем подложку
@@ -114,12 +114,6 @@ public class AbsolutePositionWindow extends JFrame {
         // JLabel label2 = createLabel("Поле ввода 2:", 400, 120, 100, 25);
         // JLabel label3 = createLabel("Пароль:", 750, 120, 100, 25);
         
-        // 6. Дополнительные кнопки в разных местах
-        JButton bottomButton1 = createImageTextButton("Нижняя кнопка 1", "image1.png", 100, 800, 180, 60, 20);
-        JButton bottomButton2 = createImageTextButton("Нижняя кнопка 2", "image2.png", 400, 800, 180, 60, 20);
-        JButton bottomButton3 = createImageTextButton("Нижняя кнопка 3", "image3.png", 700, 800, 180, 60, 20);
-        JButton bottomButton4 = createImageTextButton("Нижняя кнопка 4", "image1.png", 900, 800, 180, 60, 20);
-        
         // 7. Кнопка очистки
         JButton clearButton = createStyledButton("Очистить все", 500, 900, 200, 50, 
                                                new Color(220, 80, 60), Color.WHITE);
@@ -135,19 +129,15 @@ public class AbsolutePositionWindow extends JFrame {
         add(history);
         add(textFieldA);
         add(panel3);
-        add(Wallet);
+        add(button_wallet);
         add(panel3);
         setVisible(true);
 
-        add(bottomButton1);
-        add(bottomButton2);
-        add(bottomButton3);
-        add(bottomButton4);
         add(clearButton);
         
         // Добавляем обработчики событий
-        setupEventHandlers(button_logo, button_home, bottomButton1, bottomButton2, 
-                          bottomButton3, bottomButton4, clearButton);
+        setupEventHandlers(button_logo, button_home, button_savings, button_payments, 
+                          button_history, button_profile, button_exit, button_wallet);
         
         setVisible(true);
     }
@@ -270,10 +260,9 @@ public class AbsolutePositionWindow extends JFrame {
             return null;
         }
     }
-    
-    // переписать метод под свои задачи
-    private void setupEventHandlers(JButton btn_logo,JButton btn_home, JButton btn2, JButton btn3, 
-                                   JButton bottom1, JButton bottom4, JButton clearBtn) {
+
+    private void setupEventHandlers(JButton btn_logo,JButton btn_home, JButton btn_savings, JButton btn_payments, 
+                                   JButton btn_history, JButton btn_profile, JButton btn_exit, JButton btn_wallet) {
         
         btn_logo.addActionListener(e -> {
             Desktop desktop = Desktop.getDesktop();
@@ -285,41 +274,38 @@ public class AbsolutePositionWindow extends JFrame {
             //output1.setText("Нажата Кнопка 1\nТекст из поля 1: " + input1.getText());
         });
 
-        // btn_home.addActionListener(e -> {
-        //     output1.setText("Нажата Кнопка Home\nТекст из поля 1: " + input1.getText());
-        // });
-        
-        // btn2.addActionListener(e -> {
-        //     output1.setText("Нажата Кнопка 2\nТекст из поля 2: " + input2.getText());
-        // });
-        
-        // btn3.addActionListener(e -> {
-        //     output2.setText("Нажата Кнопка 3\nВремя: " + new java.util.Date());
-        // });
-        
-        // bottom1.addActionListener(e -> {
-        //     largeArea.append("Нажата нижняя кнопка 1\n");
-        // });
-        
-        // bottom2.addActionListener(e -> {
-        //     largeArea.append("Нажата нижняя кнопка 2\n");
-        // });
-        
-        // bottom3.addActionListener(e -> {
-        //     largeArea.append("Нажата нижняя кнопка 3\n");
-        // });
-        
-        // bottom4.addActionListener(e -> {
-        //     largeArea.append("Нажата нижняя кнопка 4\n");
-        // });
-        
-        // clearBtn.addActionListener(e -> {
-        //     input1.setText("");
-        //     input2.setText("");
-        //     output1.setText("Область вывода 1\n");
-        //     output2.setText("Область вывода 2\n");
-        //     largeArea.setText("Большая текстовая область\n\n");
-        // });
+        btn_home.addActionListener(e -> {
+            System.out.println("Создается окно для главное (мы и так на нем)");
+            //Добавить проверку на каком окне мы сейчас находимся
+        });
+
+        btn_savings.addActionListener(e -> {
+            System.out.println("Создается окно для накоплений");
+            //Добавить проверку на каком окне мы сейчас находимся
+        });
+
+        btn_payments.addActionListener(e -> {
+            System.out.println("Создается окно для переводов");
+            //Добавить проверку на каком окне мы сейчас находимся
+        });
+
+        btn_history.addActionListener(e -> {
+            System.out.println("Создается окно для истории платежей");
+            //Добавить проверку на каком окне мы сейчас находимся
+            //обработка нажатия на вкладку с историей должна отправлять сюда же
+        });
+
+        btn_profile.addActionListener(e -> {
+            System.out.println("Создается окно для профиля");
+            //Добавить проверку на каком окне мы сейчас находимся
+        });
+
+        btn_exit.addActionListener(e -> {
+            System.out.println("Закрытие программы");
+            dispose();
+            //Закрывается текущее окно и открывается окно логирования
+        });
+
     }
     
     public static void main(String[] args) {
